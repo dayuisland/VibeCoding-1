@@ -6,13 +6,22 @@
 <button id="a">試聽 A</button>
 <button id="b">試聽 B</button>
 <button id="stop">停止試聽</button>
+<label for="volume">音量</label>
+<input id="volume" type="range" min="0" max="100" step="1" value="50">
+<output id="volumeValue" for="volume">50%</output>
 <p id="status" role="status">請選擇試聽 A 或 B。</p>
 <audio id="player" preload="auto"></audio>
 <small>同一故事的兩段原創配樂，請比較氣氛。</small>
 </main><script>
 const player = document.getElementById("player");
 const status = document.getElementById("status");
+const volume = document.getElementById("volume");
+const volumeValue = document.getElementById("volumeValue");
 let request = 0;
+function applyVolume() {
+  player.volume = volume.valueAsNumber / 100;
+  volumeValue.textContent = volume.value + "%";
+}
 async function playSample(label, file) {
   const current = ++request;
   player.pause();
@@ -29,6 +38,8 @@ async function playSample(label, file) {
 }
 document.getElementById("a").onclick = () => playSample("A", "audio-a.wav");
 document.getElementById("b").onclick = () => playSample("B", "audio-b.wav");
+volume.oninput = applyVolume;
+applyVolume();
 document.getElementById("stop").onclick = () => {
   request++;
   player.pause();
