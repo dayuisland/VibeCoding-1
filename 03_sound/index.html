@@ -4,8 +4,8 @@
 <body><main><h1>活動音控</h1>
 <button id="welcome">迎賓音樂</button>
 <button id="clap">掌聲</button>
-<button id="stop">停止播放</button>
-<button id="fade">淡出停止</button>
+<button id="stop" hidden>停止播放</button>
+<button id="fade" hidden>淡出停止</button>
 <p id="state" aria-live="polite">待命中</p>
 <audio id="player" preload="auto"></audio>
 <small>原創迎賓配樂與掌聲取樣音效。切換音效會停止GG上一段。</small>
@@ -65,6 +65,14 @@ document.getElementById("stop").onclick = () => {
   player.pause();
   player.currentTime = 0;
   state.textContent = "已停止";
+};
+player.onplaying = () => {
+  document.getElementById("stop").hidden = false;
+  document.getElementById("fade").hidden = false;
+};
+player.onpause = () => {
+  document.getElementById("stop").hidden = true;
+  document.getElementById("fade").hidden = true;
 };
 player.onended = () => {
   clearFade();
