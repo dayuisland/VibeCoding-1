@@ -8,7 +8,7 @@
 <button id="fade">淡出停止</button>
 <p id="state" aria-live="polite">待命中</p>
 <audio id="player" preload="auto"></audio>
-<small>原創迎賓配樂與掌聲取樣音效。切換音效會停止上一段。</small>
+<small>原創迎賓配樂與掌聲取樣音效。切換音效會停止GG上一段。</small>
 </main><script>
 const player = document.getElementById("player");
 const state = document.getElementById("state");
@@ -34,11 +34,9 @@ function fadeOut() {
     const progress = Math.min((Date.now() - fadeStart) / 2000, 1);
     player.volume = originalVolume * (1 - progress);
     if (progress >= 1) {
-      clearInterval(fadeTimer);
-      fadeTimer = null;
+      clearFade();
       player.pause();
       player.currentTime = 0;
-      player.volume = originalVolume;
       state.textContent = "淡出停止";
     }
   }, 50);
