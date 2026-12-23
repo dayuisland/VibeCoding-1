@@ -44,9 +44,11 @@
     <button id="b">試聽 B</button>
     <button id="stop">停止試聽</button>
 
-    <label for="volume">音量</label>
-    <input id="volume" type="range" min="0" max="100" step="1" value="50">
-    <output id="volumeValue" for="volume">50%</output>
+    <label>
+      音量
+      <input id="volume" type="range" min="0" max="100" value="50">
+      <output id="volume-label" for="volume">50%</output>
+    </label>
 
     <p id="status" role="status">請選擇試聽 A 或 B。</p>
     <audio id="player" preload="auto"></audio>
@@ -57,13 +59,16 @@
     const player = document.getElementById("player");
     const status = document.getElementById("status");
     const volume = document.getElementById("volume");
-    const volumeValue = document.getElementById("volumeValue");
+    const volumeLabel = document.getElementById("volume-label");
     let request = 0;
 
-    function applyVolume() {
-      player.volume = volume.valueAsNumber / 100;
-      volumeValue.textContent = volume.value + "%";
-    }
+    player.volume = 0.5;
+
+    volume.oninput = () => {
+      const percent = Number(volume.value);
+      player.volume = percent / 100;
+      volumeLabel.textContent = percent + "%";
+    };
 
     async function playSample(label, file) {
       const current = ++request;
@@ -85,8 +90,6 @@
 
     document.getElementById("a").onclick = () => playSample("A", "audio-a.wav");
     document.getElementById("b").onclick = () => playSample("B", "audio-b.wav");
-    volume.oninput = applyVolume;
-    applyVolume();
 
     document.getElementById("stop").onclick = () => {
       request++;

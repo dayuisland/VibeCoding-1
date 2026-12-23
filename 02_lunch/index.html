@@ -54,7 +54,7 @@
 
     <label>
       <input id="vegetarian" type="checkbox">
-      素食
+      只看素食
     </label>
 
     <h2>可選餐點</h2>
@@ -79,12 +79,12 @@
 
     const get = id => document.getElementById(id);
 
-    //篩選餐點，依預算、不吃牛及素食條件過濾
+    //篩選餐點，條件是價格不超過預算，且依不吃牛及只看素食設定排除
     function eligible() {
       return menu.filter(d =>
         d.price <= get("budget").valueAsNumber &&
         !(get("avoid").checked && d.beef) &&
-        (!get("vegetarian").checked || d.vegetarian)
+        !(get("vegetarian").checked && !d.vegetarian)
       );
     }
 
